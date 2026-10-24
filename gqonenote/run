@@ -1,0 +1,7 @@
+#!/bin/sh
+docker rm -f gqonenote
+docker run -d --name=gqonenote \
+  -p 3643:3000 \
+  --restart=unless-stopped \
+  --entrypoint=/entrypoint \
+  gqonenote

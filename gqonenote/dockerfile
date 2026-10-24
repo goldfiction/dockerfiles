@@ -1,0 +1,23 @@
+FROM node:18.20.8 AS builder
+#COPY sources.list /etc/apt/sources.list
+RUN apt-get update
+RUN apt-get install -y git build-essential python3 lua5.3 bash
+#RUN apt-cache search python3
+#RUN apt-cache search lua
+#RUN apt-get install -y git curl wget build-essential python3 lua5.3 bash
+RUN cd /root; git clone https://github.com/goldfiction/gqonenote.git; cd gqonenote; npm install
+
+FROM node:18.20.8-slim
+EXPOSE 3443
+COPY --from=builder /root /root
+COPY --from=builder /usr/local /usr/local
+COPY dockerfile /root/dockerfile
+COPY resolv.conf /root/resolv.conf
+COPY sources.list /root/sources.list
+COPY run /root/run
+COPY prompt /root/prompt
+COPY bashrc /root/.bashrc
+COPY entrypoint /entrypoint
+RUN chmod a+x /entrypoint
+WORKDIR /root
+ENTRYPOINT ["/entrypoint"]
