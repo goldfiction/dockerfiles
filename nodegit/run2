@@ -1,0 +1,7 @@
+#!/bin/sh
+docker rm -f nodegit
+docker run -d --name=nodegit \
+  -v nodegit:/root/node_modules/@goldfiction/gqnodegit/repos \
+  -p 7007:7005 \
+  --restart=unless-stopped \
+  nodegit

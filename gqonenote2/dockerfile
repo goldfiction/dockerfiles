@@ -1,0 +1,11 @@
+FROM node:22-alpine
+RUN apk add --no-cache git=2.56.1-r0 curl nano python3 lua
+RUN cd /root; git clone https://github.com/goldfiction/gqonenote.git; cd gqonenote; npm install
+ARG Ver=2
+COPY prompt /root/prompt
+COPY bashrc /root/.bashrc
+COPY entrypoint /entrypoint
+#COPY resolv.conf /etc/resolv.conf
+COPY config.ini /root/gqonenote/config.ini
+WORKDIR /root
+ENTRYPOINT ["/entrypoint"]

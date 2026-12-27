@@ -1,0 +1,35 @@
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV FREEPLANE_VERSION=1.13.5
+
+# Install Java 21, download tools, and required X11/GUI libraries
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    curl \
+    unzip \
+    openjdk-21-jre \
+    libxext6 \
+    libxrender1 \
+    libxtst6 \
+    libxi6 \
+    libfreetype6 \
+    fontconfig \
+    fonts-dejavu \
+    && rm -rf /var/lib/apt/lists/*
+
+# Download and extract the latest stable binary archive from SourceForge
+WORKDIR /opt
+RUN curl -fSL "https://github.com/freeplane/freeplane/releases/download/release-${FREEPLANE_VERSION}/freeplane_bin-${FREEPLANE_VERSION}.zip" -o freeplane.zip \
+    && unzip freeplane.zip \
+    && mv freeplane-${FREEPLANE_VERSION} freeplane \
+    && rm freeplane.zip \
+    && chmod +x /opt/freeplane/freeplane.sh
+
+# Create a non-root user so saved mind maps don't have root ownership on your host
+# RUN useradd -m -u 1000 freeplane
+RUN useradd -ms /bin/bash freeplane
+USER freeplane
+WORKDIR /home/freeplane/maps
+
+ENTRYPOINT ["/opt/freeplane/freeplane.sh"]

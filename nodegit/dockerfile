@@ -1,6 +1,6 @@
-FROM node:20.20.2-slim
-RUN cd /root; npm install @goldfiction/gqnodegit; apt-get update; apt-get install -y git \
-  && rm -rf /var/lib/apt/lists/*
+FROM node:22-alpine
+RUN cd /root; npm install @goldfiction/gqnodegit
+RUN apk add --no-cache git=2.56.1-r0 curl nano
 ARG Ver=2
 COPY prompt /root/prompt
 COPY bashrc /root/.bashrc

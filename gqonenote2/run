@@ -1,0 +1,7 @@
+#!/bin/sh
+docker rm -f gqonenote
+docker run -d --name=gqonenote \
+  -v gqonenote:/root/gqonenote/db \
+  -p 3300:3000 \
+  --restart=unless-stopped \
+  gqonenote

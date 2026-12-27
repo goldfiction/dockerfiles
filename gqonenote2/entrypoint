@@ -1,0 +1,4 @@
+#!/bin/sh
+cd /root/gqonenote
+npm start
+tail -f /dev/null

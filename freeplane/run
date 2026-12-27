@@ -1,0 +1,9 @@
+#!/bin/sh
+docker rm -f freeplane
+docker run -d --name=freeplane \
+  -v /c/Users/vlgx/dev:/home/freeplane/work \
+  -v freeplane:/home/freeplane/maps \
+  -e DISPLAY=$DISPLAY \
+  -v /tmp/.X11-unix:/tmp/.X11-unix \
+  --device /dev/snd \
+  freeplane
