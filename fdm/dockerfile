@@ -1,0 +1,30 @@
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Install dependencies and wget
+RUN apt-get update && apt-get install -y \
+    wget \
+    libxcb-cursor0 \
+    libnss3 \
+    libasound2t64 \
+    libxcomposite1 \
+    libxdamage1 \
+    libxrandr2 \
+    libgbm1 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Download and install the latest FDM .deb package
+RUN wget -O /tmp/fdm.deb https://dn3.freedownloadmanager.org/6/latest/freedownloadmanager.deb \
+    && apt-get update \
+    && apt-get install -y /tmp/fdm.deb \
+    && rm /tmp/fdm.deb \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY prompt /root/prompt
+COPY bashrc /root/.bashrc
+COPY entrypoint /entrypoint
+RUN chmod a+x /entrypoint
+WORKDIR /root
+
+CMD ["freedownloadmanager"]

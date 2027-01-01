@@ -1,0 +1,6 @@
+#!/bin/bash
+groupmod -o -g "$PGID" deluge
+usermod -o -u "$PUID" deluge
+#chown -R deluge:deluge /config /downloads
+gosu deluge deluged -c /config -L info
+exec gosu deluge deluge-web -c /config -L info

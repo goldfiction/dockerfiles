@@ -1,0 +1,11 @@
+#!/bin/sh
+export DISPLAY=:0
+docker rm -f fdm
+docker run -d --name=fdm \
+  -v /c/Users/docker/fdm:/home/host \
+  --restart=unless-stopped \
+  --entrypoint=/entrypoint \
+  -e DISPLAY=$DISPLAY \
+  -v /tmp/.X11-unix:/tmp/.X11-unix \
+  --device /dev/snd \
+  fdm

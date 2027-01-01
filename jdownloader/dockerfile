@@ -1,0 +1,31 @@
+FROM alpine:latest
+
+# Install Java (headless), curl, and ffmpeg (required for merging audio/video streams)
+RUN apk add --no-cache \
+    openjdk17-jre-headless \
+    curl \
+    ffmpeg \
+    tzdata
+
+# Create directories for JDownloader installation and downloads
+RUN mkdir -p /opt/jdownloader /downloads
+
+WORKDIR /opt/jdownloader
+
+# Download the official JDownloader 2 installer JAR
+RUN curl -L -o JDownloader.jar http://installer.jdownloader.org/JDownloader.jar
+
+# Copy the startup script
+COPY prompt /root/prompt
+COPY bashrc /root/.bashrc
+COPY entrypoint /entrypoint
+RUN chmod a+x /entrypoint
+COPY start.sh /start.sh
+RUN chmod +x /start.sh
+
+# Expose port 3129 for MyJDownloader Direct Connection (optional)
+EXPOSE 3129
+
+VOLUME ["/opt/jdownloader/cfg", "/downloads"]
+
+CMD ["/start.sh"]

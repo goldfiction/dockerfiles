@@ -1,0 +1,11 @@
+#!/bin/sh
+docker rm -f jdownloader
+docker run -d --name=jdownloader \
+  -e MYJD_EMAIL="your-email@example.com" \
+  -e MYJD_PASSWORD="your-password" \
+  -e TZ="America/Toronto" \
+  -p 3129:3129 \
+  -v jdownloader_cfg:/opt/jdownloader/cfg \
+  -v /mnt/hgfs/Users/docker/jdownloader/downloads:/downloads \
+  --restart=unless-stopped \
+  jdownloader

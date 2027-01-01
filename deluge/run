@@ -1,0 +1,15 @@
+#!/bin/sh
+docker rm -f deluge
+docker run -d \
+  --name=deluge \
+  -e PUID=1000 \
+  -e PGID=1000 \
+  -p 8112:8112 \
+  -p 58846:58846 \
+  -p 6881:6881 \
+  -p 6881:6881/udp \
+  -v deluge_cfg:/config \
+  -v /mnt/hgfs/Users/docker/deluge/downloads:/downloads \
+  --restart unless-stopped \
+  deluge
+docker ps -a | grep deluge

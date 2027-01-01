@@ -1,0 +1,30 @@
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PUID=1000 \
+    PGID=1000
+
+# Install Deluge daemon, web UI, and gosu for privilege dropping
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    deluged \
+    deluge-web \
+    gosu \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create default directories and non-root user
+RUN groupadd -g ${PGID} deluge && \
+    useradd -u ${PUID} -g ${PGID} -d /config -s /bin/bash deluge && \
+    mkdir -p /config /downloads
+
+COPY prompt /root/prompt
+COPY bashrc /root/.bashrc
+COPY entrypoint /entrypoint
+RUN chmod +x /entrypoint
+
+# Expose Web UI (8112), Thin Client Daemon (58846), and BitTorrent Peer (6881) ports
+EXPOSE 8112 58846 6881/tcp 6881/udp
+
+VOLUME ["/config", "/downloads"]
+
+ENTRYPOINT ["/entrypoint.sh"]
